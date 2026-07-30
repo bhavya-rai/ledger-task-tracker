@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ledger — Task Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">LDG</span>
+      <div class="brand-text">
+        <h1>Ledger</h1>
+        <p>Task &amp; project tracker</p>
+      </div>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-label">Total</span></div>
+      <div class="stat"><span class="stat-num" id="statPending">0</span><span class="stat-label">Pending</span></div>
+      <div class="stat"><span class="stat-num" id="statProgress">0</span><span class="stat-label">In Progress</span></div>
+      <div class="stat"><span class="stat-num" id="statDone">0</span><span class="stat-label">Completed</span></div>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- New task entry -->
+    <section class="entry-card">
+      <h2 class="section-title">New entry</h2>
+      <form id="taskForm">
+        <div class="field">
+          <label for="title">Title</label>
+          <input type="text" id="title" placeholder="e.g. Design the login screen" required />
+        </div>
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" placeholder="Optional details…" rows="3"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="Pending" selected>Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Add task</button>
+      </form>
+    </section>
+
+    <!-- Task list + filters -->
+    <section class="list-panel">
+      <div class="toolbar">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search tasks…" />
+        <select id="filterStatus" class="filter-select">
+          <option value="">All statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <select id="filterPriority" class="filter-select">
+          <option value="">All priorities</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyState" class="empty-state" hidden>No tasks match here yet. Add one, or clear your filters.</p>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
